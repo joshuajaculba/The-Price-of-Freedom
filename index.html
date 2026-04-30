@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Price of Freedom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgm" src="music/intro.mp3" loop preload="auto"></audio>
+
+  <!-- Letterbox Bars -->
+  <div id="lbt"></div>
+  <div id="lbb"></div>
+
+  <!-- Background Layers -->
+  <div id="bg-img"></div>
+  <div id="fog1"></div>
+  <div id="fog2"></div>
+  <div id="fog3"></div>
+  <div id="vig"></div>
+  <div id="scan"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="fx"></canvas>
+
+  <!-- Border Frame Lines -->
+  <div class="b-line t1"></div>
+  <div class="b-line t2"></div>
+  <div class="b-line b1"></div>
+  <div class="b-line b2"></div>
+
+  <!-- Corner Ornaments -->
+  <div class="cop tl"></div>
+  <div class="cop tr"></div>
+  <div class="cop bl"></div>
+  <div class="cop br"></div>
+
+  <!-- Main Stage -->
+  <div id="stage">
+
+    <!-- Logo -->
+    <div id="logo">
+      <img
+        src="images/logo.png"
+        alt="The Price of Freedom logo"
+        onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='block'"
+      >
+      <div id="logo-fb">✦ THE PRICE OF FREEDOM ✦</div>
+    </div>
+
+    <!-- Eyebrow Text -->
+    <div id="eb">Escape from the Nazis!</div>
+
+    <!-- Title -->
+    <div id="title">
+      <span id="t-the">The</span>
+      <div id="title-wrapper">
+        <span id="t-main">Price</span>
+        <svg id="blood-overlay" viewBox="0 0 500 130" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="bb"><feGaussianBlur stdDeviation="0.8"/></filter>
+          </defs>
+          <circle cx="42"  cy="22"  r="5"   fill="#8b0000" opacity="0.85" filter="url(#bb)"/>
+          <circle cx="55"  cy="15"  r="3"   fill="#6b0000" opacity="0.75"/>
+          <circle cx="35"  cy="32"  r="3.5" fill="#900000" opacity="0.78" filter="url(#bb)"/>
+          <circle cx="62"  cy="28"  r="2"   fill="#7a0000" opacity="0.65"/>
+          <path d="M44 78 Q45 92 43 106 Q42 116 44 124" stroke="#7a0000" stroke-width="4" fill="none" opacity="0.82"/>
+          <ellipse cx="44"  cy="128" rx="4.5" ry="6"   fill="#6b0000" opacity="0.78"/>
+          <path d="M56 78 Q57 88 55 97" stroke="#8b0000" stroke-width="3" fill="none" opacity="0.68"/>
+          <ellipse cx="55"  cy="100" rx="3.5" ry="4.5" fill="#7a0000" opacity="0.70"/>
+          <ellipse cx="148" cy="24"  rx="26" ry="16"   fill="#7a0000" opacity="0.48" filter="url(#bb)" transform="rotate(-10,148,24)"/>
+          <circle cx="136" cy="16"  r="5"   fill="#8b0000" opacity="0.82" filter="url(#bb)"/>
+          <circle cx="152" cy="10"  r="3.5" fill="#6b0000" opacity="0.72"/>
+          <circle cx="163" cy="22"  r="3.8" fill="#900000" opacity="0.68"/>
+          <path d="M144 78 Q145 95 143 112 Q142 122 144 130" stroke="#8b0000" stroke-width="5" fill="none" opacity="0.78"/>
+          <ellipse cx="144" cy="130" rx="5.5" ry="7"   fill="#6b0000" opacity="0.75"/>
+          <path d="M158 78 Q159 89 157 99 Q156 107 158 113" stroke="#7a0000" stroke-width="3.5" fill="none" opacity="0.65"/>
+          <ellipse cx="158" cy="117" rx="3.8" ry="5"   fill="#7a0000" opacity="0.65"/>
+          <ellipse cx="250" cy="20"  rx="14" ry="20"   fill="#800000" opacity="0.45" filter="url(#bb)"/>
+          <circle cx="248" cy="12"  r="5.5" fill="#8b0000" opacity="0.80" filter="url(#bb)"/>
+          <circle cx="258" cy="20"  r="3.5" fill="#6b0000" opacity="0.68"/>
+          <path d="M250 78 Q251 100 249 120 Q248 128 250 130" stroke="#8b0000" stroke-width="5.5" fill="none" opacity="0.88"/>
+          <path d="M242 78 Q242 86 241 94" stroke="#7a0000" stroke-width="2.5" fill="none" opacity="0.62"/>
+          <ellipse cx="241" cy="97"  rx="3"   ry="4"   fill="#7a0000" opacity="0.62"/>
+          <circle cx="335" cy="16"  r="6.5" fill="#8b0000" opacity="0.83" filter="url(#bb)"/>
+          <circle cx="320" cy="24"  r="4.5" fill="#6b0000" opacity="0.75"/>
+          <circle cx="348" cy="26"  r="4"   fill="#900000" opacity="0.70"/>
+          <circle cx="328" cy="8"   r="3"   fill="#7a0000" opacity="0.65"/>
+          <circle cx="344" cy="10"  r="2.2" fill="#8b0000" opacity="0.60"/>
+          <circle cx="314" cy="18"  r="1.8" fill="#6b0000" opacity="0.55"/>
+          <path d="M336 78 Q337 92 335 105 Q334 114 336 122" stroke="#8b0000" stroke-width="4" fill="none" opacity="0.76"/>
+          <ellipse cx="336" cy="126" rx="4.5" ry="6"   fill="#6b0000" opacity="0.73"/>
+          <path d="M322 78 Q322 88 321 97" stroke="#7a0000" stroke-width="3" fill="none" opacity="0.58"/>
+          <ellipse cx="321" cy="100" rx="3.2" ry="4.2" fill="#7a0000" opacity="0.60"/>
+          <ellipse cx="440" cy="28"  rx="30" ry="20"   fill="#750000" opacity="0.50" filter="url(#bb)" transform="rotate(5,440,28)"/>
+          <circle cx="428" cy="14"  r="7"   fill="#8b0000" opacity="0.83" filter="url(#bb)"/>
+          <circle cx="446" cy="8"   r="5"   fill="#6b0000" opacity="0.76"/>
+          <circle cx="458" cy="22"  r="4.5" fill="#900000" opacity="0.70"/>
+          <circle cx="434" cy="36"  r="3.8" fill="#7a0000" opacity="0.66"/>
+          <circle cx="420" cy="22"  r="2.5" fill="#6b0000" opacity="0.56"/>
+          <circle cx="464" cy="16"  r="1.8" fill="#7a0000" opacity="0.54"/>
+          <path d="M430 78 Q431 98 429 118 Q428 127 430 130" stroke="#8b0000" stroke-width="5" fill="none" opacity="0.83"/>
+          <path d="M447 78 Q448 93 446 106 Q445 115 447 122" stroke="#7a0000" stroke-width="4" fill="none" opacity="0.73"/>
+          <ellipse cx="447" cy="126" rx="4.5" ry="5.5" fill="#6b0000" opacity="0.70"/>
+          <path d="M458 78 Q458 86 457 94" stroke="#800000" stroke-width="2.5" fill="none" opacity="0.58"/>
+          <ellipse cx="457" cy="97"  rx="3"   ry="4"   fill="#700000" opacity="0.60"/>
+          <path d="M30 82 Q180 86 250 82 Q370 86 470 82" stroke="#6b0000" stroke-width="2" fill="none" opacity="0.28" filter="url(#bb)"/>
+        </svg>
+      </div>
+      <span id="t-of">of Freedom</span>
+    </div>
+
+    <!-- Gold Ornament Divider -->
+    <div id="orn">
+      <svg viewBox="0 0 320 18" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%"   stop-color="transparent"/>
+            <stop offset="35%"  stop-color="#c9a84c" stop-opacity=".5"/>
+            <stop offset="50%"  stop-color="#f0d070"/>
+            <stop offset="65%"  stop-color="#c9a84c" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </linearGradient>
+        </defs>
+        <line x1="0"   y1="9" x2="125" y2="9" stroke="url(#lg)" stroke-width="1"/>
+        <polygon points="143,2 153,9 143,16 133,9" fill="#c9a84c" opacity=".95"/>
+        <polygon points="163,5 169,9 163,13 157,9" fill="#7a5e22" opacity=".8"/>
+        <polygon points="123,5 129,9 123,13 117,9" fill="#7a5e22" opacity=".8"/>
+        <line x1="181" y1="9" x2="320" y2="9" stroke="url(#lg)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div id="btns">
+
+      <!-- Begin the Fight -->
+      <button class="gbtn" id="sb">
+        <div class="gi">
+          <span class="deco dl"></span>
+          <svg class="gb-svg" viewBox="0 0 330 52" preserveAspectRatio="none"><rect x="1" y="1" width="328" height="50"/></svg>
+          <span class="gl">Begin the Fight</span>
+          <span class="ga">›</span>
+          <span class="deco dr"></span>
+        </div>
+      </button>
+
+      <!-- Axis World -->
+      <button class="gbtn" id="bs" onclick="location.href='openworld.html'">
+        <div class="gi">
+          <span class="deco dl"></span>
+          <svg class="gb-svg" viewBox="0 0 330 52" preserveAspectRatio="none"><rect x="1" y="1" width="328" height="50"/></svg>
+          <span class="gl">Axis World</span>
+          <span class="ga">›</span>
+          <span class="deco dr"></span>
+        </div>
+      </button>
+
+      <!-- Meet the Developers -->
+      <button class="gbtn" id="ob">
+        <div class="gi">
+          <svg class="gb-svg" viewBox="0 0 330 48" preserveAspectRatio="none"><rect x="1" y="1" width="328" height="46"/></svg>
+          <span class="gl">The Developers </span>
+          <span class="ga">›</span>
+        </div>
+      </button>
+
+    </div>
+  </div><!-- /#stage -->
+
+  <!-- ══════════════════════════════════════════════════════════════
+       MEET THE DEVELOPERS OVERLAY
+       Newspaper-style "Der Kriegsbote" credits screen.
+       Triggered by the "Meet the Developers" button on the main menu.
+       ══════════════════════════════════════════════════════════════ -->
+  <div id="dev-overlay">
+    <div id="dev-panel">
+
+      <!-- Panel corner ornaments (match opt-panel style) -->
+      <div class="dev-corner dev-corner--tl"></div>
+      <div class="dev-corner dev-corner--tr"></div>
+      <div class="dev-corner dev-corner--bl"></div>
+      <div class="dev-corner dev-corner--br"></div>
+
+      <!-- Close button -->
+      <button id="dev-close">✕ Close</button>
+
+      <!-- ── NEWSPAPER MASTHEAD ── -->
+      <div class="dev-masthead">
+        <div class="dev-meta-bar">
+          <span>Vol. I — No. 1 — 1944</span>
+          <span>★ Official Wartime Gazette ★ Game Credits Edition ★ For Academic Purposes ★</span>
+          <span>Price of Freedom: Staffel 1</span>
+        </div>
+
+        <!-- Nameplate with flanking logos: logo.png | Der Kriegsbote | logo2.png -->
+        <div class="dev-nameplate-row">
+          <img src="image/logo.png"  alt="Logo Left"  class="dev-nameplate-logo"
+               onerror="this.style.display='none'">
+          <div class="dev-nameplate">Der Kriegsbote</div>
+          <img src="image/logo2.png" alt="Logo Right" class="dev-nameplate-logo"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="dev-subplate">The War Messenger &nbsp;♦&nbsp; Europe Theatre Edition &nbsp;♦&nbsp; Established 1939</div>
+
+        <div class="dev-datebar">
+          <span>Saturday, May 2, 2026</span>
+          <span>♦ Late City Final ♦</span>
+          <span>European Theatre of War</span>
+        </div>
+      </div>
+
+      <!-- ── SCROLLABLE BODY ── -->
+      <div class="dev-body">
+
+        <!-- ── MEET THE DEVELOPERS HEADLINE ── -->
+        <div class="dev-headline-block">
+          <h1 class="dev-headline">Meet the Developers</h1>
+          <p class="dev-deck-italic">The men who constructed this historical academic game on the machinery of dictatorship &amp; Nazi propaganda</p>
+          <p class="dev-deck-plain">Three officers of this operation identified herein — photograph, rank, and field of service duly noted</p>
+        </div>
+
+        <!-- ── WANTED POSTERS FOLLOW DIRECTLY ── -->
+        <!-- Each card: large photo left, name/role/bio/socials right — like a news feature -->
+
+             ══════════════════════════════════════════ -->
+        <div class="dev-wanted-banner">
+          ⚠ REICHSFAHNDUNG — WANTED BY THE REICH ⚠
+        </div>
+
+        <div class="dev-wanted-cols">
+
+          <!-- Wanted Card 1 — Joshua -->
+          <div class="dev-wanted-card">
+            <div class="dev-wanted-header">STECKBRIEF</div>
+            <div class="dev-wanted-subheader">Wanted for Crimes Against the Reich</div>
+
+            <div class="dev-wanted-silhouette">
+              <img src="images/joshua.jpg" alt="Joshua N. Jaculba"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(30%) contrast(1.05) sepia(15%);"
+                   onerror="this.style.display='none'">
+              <div class="dev-wanted-stamp">GEFÄHRLICH</div>
+            </div>
+
+            <div class="dev-wanted-role-title">Game Developer</div>
+            <div class="dev-wanted-name dev-wanted-name--highlight">Joshua N. Jaculba</div>
+            <div class="dev-wanted-alias">a.k.a. "Der Programmierer"</div>
+            <div class="dev-wanted-charge">KNOWN SUBVERSIVE · GAME DEVELOPER<br>Architect of forbidden simulations</div>
+            <div class="dev-wanted-bounty">
+              <span class="dev-wanted-bounty-label">BOUNTY</span>
+              <span class="dev-wanted-bounty-amount">300,000 Reichsmark</span>
+            </div>
+            <div class="dev-wanted-socials">
+              <a href="https://www.facebook.com/Y0shii.Johnson" class="dev-social-icon dev-social-icon--fb" title="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/juuicewa_?fbclid=IwY2xjawRgCKRleHRuA2FlbQIxMABicmlkETFqaE1XOWljR3F3VUdCZEwyc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHkqttP5Dk4FzwtWj-WgzFE8eNIzW_TBsZKEOOoKQhO64RFFZlF9jPxC7l_D9_aem_uzag-pJQtml8wuIvcZJahg" class="dev-social-icon dev-social-icon--ig" title="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
+            <div class="dev-wanted-note">Dead or Alive — Report to nearest Gestapo office</div>
+          </div>
+
+          <!-- Wanted Card 2 — Drexel -->
+          <div class="dev-wanted-card">
+            <div class="dev-wanted-header">STECKBRIEF</div>
+            <div class="dev-wanted-subheader">Wanted for Crimes Against the Reich</div>
+
+            <div class="dev-wanted-silhouette">
+              <img src="images/drex.jpg" alt="Jan Drexel C. Lorenzo"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(30%) contrast(1.05) sepia(15%);"
+                   onerror="this.style.display='none'">
+              <div class="dev-wanted-stamp">GEFÄHRLICH</div>
+            </div>
+
+            <div class="dev-wanted-role-title">Game Documentation</div>
+            <div class="dev-wanted-name dev-wanted-name--highlight">Jan Drexel C. Lorenzo</div>
+            <div class="dev-wanted-alias">a.k.a. "Der Archivar"</div>
+            <div class="dev-wanted-charge">DANGEROUS DOCUMENTARIAN<br>Disseminator of prohibited records &amp; manuals</div>
+            <div class="dev-wanted-bounty">
+              <span class="dev-wanted-bounty-label">BOUNTY</span>
+              <span class="dev-wanted-bounty-amount">300,000 Reichsmark</span>
+            </div>
+            <div class="dev-wanted-socials">
+              <a href="https://www.facebook.com/zzzxell" class="dev-social-icon dev-social-icon--fb" title="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/zzzxell/" class="dev-social-icon dev-social-icon--ig" title="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
+            <div class="dev-wanted-note">Dead or Alive — Report to nearest Gestapo office</div>
+          </div>
+
+          <!-- Wanted Card 3 — John Paul -->
+          <div class="dev-wanted-card">
+            <div class="dev-wanted-header">STECKBRIEF</div>
+            <div class="dev-wanted-subheader">Wanted for Crimes Against the Reich</div>
+
+            <div class="dev-wanted-silhouette">
+              <img src="images/Jp.jpg" alt="John Paul D. Navarro"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(30%) contrast(1.05) sepia(15%);"
+                   onerror="this.style.display='none'">
+              <div class="dev-wanted-stamp">GEFÄHRLICH</div>
+            </div>
+
+            <div class="dev-wanted-role-title">Game Story Creator</div>
+            <div class="dev-wanted-name dev-wanted-name--highlight">John Paul D. Navarro</div>
+            <div class="dev-wanted-alias">a.k.a. "Der Geschichtenerzähler"</div>
+            <div class="dev-wanted-charge">NARRATIVE INSURGENT<br>Author of seditious historical story arcs</div>
+            <div class="dev-wanted-bounty">
+              <span class="dev-wanted-bounty-label">BOUNTY</span>
+              <span class="dev-wanted-bounty-amount">300,000 Reichsmark</span>
+            </div>
+            <div class="dev-wanted-socials">
+              <a href="https://www.facebook.com/luv.jaypi" class="dev-social-icon dev-social-icon--fb" title="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+              <a href="https://www.instagram.com/jaypee_2.0/" class="dev-social-icon dev-social-icon--ig" title="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+            </div>
+            <div class="dev-wanted-note">Dead or Alive — Report to nearest Gestapo office</div>
+          </div>
+
+        </div><!-- /.dev-wanted-cols -->
+
+        <div class="dev-wanted-footer-note">
+          ★ Reich Security Main Office — All rewards subject to Reich Treasury verification ★
+        </div>
+
+        <!-- ── PROPAGANDA SECTION DIVIDER ── -->
+        <div class="dev-section-divider">♦ The Dispatches ♦</div>
+
+        <!-- ── THREE-COLUMN PROPAGANDA ARTICLES ── -->
+        <div class="dev-prop-cols dev-prop-cols--three">
+
+          <!-- Propaganda Article 1 -->
+          <div class="dev-prop-article">
+            <h2 class="dev-prop-headline">One People, One Reich, One Führer</h2>
+            <p class="dev-prop-subhead">A call to unity in a time when division only weakens the nation's resolve</p>
+            <div class="dev-prop-img-frame">
+              <img src="images/ww2-nazi-rally-nuremberg-Secrets-of-The-Third-Reich.webp.webp" alt="Propaganda Image 1" class="dev-prop-img"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="dev-prop-img-fallback">
+                <span class="dev-prop-img-icon">🖼</span>
+                <span>INSERT IMAGE 1 HERE</span>
+              </div>
+            </div>
+            <p class="dev-prop-fig-caption"><em>Fig. 1 — Unity under a single banner</em></p>
+            <p class="dev-prop-body"><span class="dev-dropcap">O</span>ne People, One Reich, One Führer — this is the call to unity in a time when division only weakens us. We are stronger when we stand together, bound by a shared identity and a common purpose. Under one leadership, guided by a single vision, the nation can move forward with clarity, discipline, and determination. No longer scattered by conflicting interests, the people become one force — resilient, focused, and unstoppable. With one country to protect and one president to lead, we build a future defined not by chaos, but by order, progress, and collective strength.</p>
+          </div>
+
+          <!-- Propaganda Article 2 -->
+          <div class="dev-prop-article">
+            <h2 class="dev-prop-headline">Our Last Hope: Adolf Hitler</h2>
+            <p class="dev-prop-subhead">The symbol of strength, unity, and unwavering resolve in a time of national uncertainty</p>
+            <div class="dev-prop-img-frame">
+              <img src="images/1.jpg" alt="Propaganda Image 2" class="dev-prop-img"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="dev-prop-img-fallback">
+                <span class="dev-prop-img-icon">🖼</span>
+                <span>INSERT IMAGE 2 HERE</span>
+              </div>
+            </div>
+            <p class="dev-prop-fig-caption"><em>Fig. 2 — The face of national salvation</em></p>
+            <p class="dev-prop-body"><span class="dev-dropcap">O</span>ur Last Hope: Hitler stands as the symbol of strength, unity, and unwavering resolve in a time of uncertainty. While others hesitate, he acts; while others divide, he brings people together under a single purpose. His vision is clear, his leadership decisive, and his commitment unmatched. In him, we see not just a leader, but the embodiment of our future — a future built on discipline, progress, and collective pride. When doubt surrounds us, he rises as the answer, the guiding force that will lead us forward. Together, under his direction, we will overcome, rebuild, and achieve the greatness we deserve.</p>
+          </div>
+
+          <!-- Propaganda Article 3 -->
+          <div class="dev-prop-article">
+            <h2 class="dev-prop-headline">A New Order for a New Europe!</h2>
+            <p class="dev-prop-subhead">Every people called to embrace change as the foundation of a disciplined and progressive society</p>
+            <div class="dev-prop-img-frame">
+              <img src="images/paris.jpg" alt="Propaganda Image 3" class="dev-prop-img"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="dev-prop-img-fallback">
+                <span class="dev-prop-img-icon">🖼</span>
+                <span>INSERT IMAGE 3 HERE</span>
+              </div>
+            </div>
+            <p class="dev-prop-fig-caption"><em>Fig. 3 — The architecture of the new order</em></p>
+            <p class="dev-prop-body"><span class="dev-dropcap">A</span> New Order for a New Europe! — calls on every people to embrace change as the foundation of progress. The old ways have held us back; now is the time to build a stronger, more disciplined society guided by clear laws and shared purpose. With firm leadership and unified direction, these new rules promise order, opportunity, and a future where everyone knows their role in shaping the nation's success. Together, by following this path, we create a land defined not by disorder, but by strength, unity, and progress.</p>
+          </div>
+
+        </div><!-- /.dev-prop-cols -->
+
+        <!-- ── NEWSPAPER FOOTER ── -->
+        <div class="dev-paper-footer">
+          <span>Der Kriegsbote — Academic Game Edition</span>
+          <span>♦ All content produced for educational purposes ♦</span>
+          <span>Page One of One</span>
+        </div>
+
+      </div><!-- /.dev-body -->
+    </div><!-- /#dev-panel -->
+  </div><!-- /#dev-overlay -->
+
+  <!-- Footer -->
+  <div id="foot">
+    <span class="hud-t">© 2026 The Price of Freedom</span>
+    <div id="ver">Staffel 1</div>
+  </div>
+
+  <!-- Mute Toggle (hidden by default, kept for compatibility) -->
+  <button id="mute-btn">♪ Music</button>
+
+  <!-- Intro Video Overlay -->
+  <div id="vo">
+    <video id="iv" src="animation/Intro Story.mp4" playsinline preload="auto"></video>
+    <div id="vph">
+      <p>Loading intro video...</p>
+      <p class="sub">Continuing in <span id="cd">5</span> seconds…</p>
+    </div>
+    <div id="vp"><div id="vpf"></div></div>
+    <button id="sk">SKIP ▶</button>
+  </div>
+
+
+  <script src="index.js"></script>
+</body>
+</html>
